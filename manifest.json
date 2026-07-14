@@ -1,0 +1,19 @@
+{
+  "name": "即兴乐理工坊",
+  "short_name": "即兴乐理",
+  "description": "爵士与流行即兴演奏乐理学习工具 — 调式、和弦、五度圈、练耳训练、练习记录",
+  "start_url": "index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d0d12",
+  "theme_color": "#f0a030",
+  "categories": ["education", "music"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "screenshots": [],
+  "lang": "zh-CN",
+  "dir": "ltr"
+}

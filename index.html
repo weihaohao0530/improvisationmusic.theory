@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>即兴乐理工坊</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<div id="app">
+<header id="app-header"><span class="title">&#9835; 即兴乐理</span><span class="hdr-streak" id="hdrStreak">&#x1F525; 0</span></header>
+<main id="app-content">
+<section id="view-home" class="view active"></section>
+<section id="view-fifths" class="view">
+<h2>&#11041; 五度圈</h2><p class="sub">点击调性 — 外圈大调，内圈关系小调</p>
+<canvas id="fifths-canvas" width="440" height="440"></canvas>
+<div id="fifths-info"><div class="card"><h3 id="fi-key-label">C 大调 / a 小调</h3><div class="text-muted mb-4" id="fi-relative"></div><div class="fi-scale-notes" id="fi-scale-notes"></div></div><div class="card"><h3>和弦功能</h3><div id="fi-chords"></div><div class="text-muted mt-4" id="fi-degree"></div></div></div>
+</section>
+<section id="view-scales" class="view">
+<h2>&#9834; 调式 & 音阶</h2><p class="sub">现代爵士与流行即兴音阶体系</p>
+<div class="card"><div class="flex"><div class="grow"><label class="text-muted">根音</label><br><select id="sc-root" style="width:100%"><option>C</option><option>C#</option><option>D</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>G</option><option>Ab</option><option>A</option><option>Bb</option><option selected>B</option></select></div><div class="grow" style="flex:2"><label class="text-muted">音阶类型</label><br><select id="sc-type" style="width:100%"><optgroup label="基础"><option value="major">大调</option><option value="naturalMinor">自然小调</option><option value="harmonicMinor">和声小调</option><option value="melodicMinor">旋律小调</option></optgroup><optgroup label="教会调式"><option value="dorian">Dorian</option><option value="phrygian">Phrygian</option><option value="lydian">Lydian</option><option value="mixolydian">Mixolydian</option><option value="locrian">Locrian</option></optgroup><optgroup label="爵士"><option value="blues">Blues</option><option value="pentatonicMajor">五声大调</option><option value="pentatonicMinor">五声小调</option><option value="bebopDominant">Bebop</option><option value="wholeTone">全音阶</option><option value="diminished">减音阶</option><option value="altered">Altered</option></optgroup></select></div><button class="primary" id="sc-play-btn">&#9654;</button></div><div class="note-grid" id="sc-notes"></div><div class="text-muted" id="sc-intervals"></div><div class="text-sm mt-4" id="sc-desc"></div></div>
+<div class="card"><h3>适用和弦</h3><div id="sc-chords" class="text-sm mt-4"></div></div>
+<div class="card"><h3>钢琴键盘 <span class="text-muted" style="font-weight:400;font-size:10px">点击发音</span></h3><div class="piano-wrap"><div class="piano-roll" id="sc-piano"></div></div></div>
+</section>
+<section id="view-chords" class="view">
+<h2>&#127932; 和弦理论</h2><p class="sub">和弦构成与即兴推荐</p>
+<div class="card"><div class="flex"><div class="grow"><label class="text-muted">根音</label><br><select id="ch-root"><option>C</option><option>C#</option><option>D</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>G</option><option>Ab</option><option>A</option><option>Bb</option><option selected>B</option></select></div><div class="grow" style="flex:2"><label class="text-muted">和弦类型</label><br><select id="ch-type"><optgroup label="三和弦"><option value="major">大三</option><option value="minor">小三</option><option value="dim">减三</option><option value="aug">增三</option></optgroup><optgroup label="七和弦"><option value="maj7">大七</option><option value="min7">小七</option><option value="dom7">属七</option><option value="m7b5">半减七</option><option value="dim7">减七</option></optgroup><optgroup label="延伸"><option value="dom9">属九</option><option value="maj9">大九</option><option value="maj7sharp11">大七#11</option><option value="alt">变化属七</option><option value="sus4">挂四</option></optgroup></select></div><button class="primary" id="ch-play-btn">&#9654;</button></div><div class="note-grid" id="ch-notes"></div><div class="text-muted" id="ch-intervals"></div><div class="text-sm mt-4" id="ch-notation"></div></div>
+<div class="card"><h3>即兴推荐音阶</h3><div id="ch-scales" class="text-sm"></div></div>
+<div class="card"><h3>常见和弦进行</h3><div id="ch-progressions" class="text-sm"></div></div>
+</section>
+<section id="view-ear" class="view">
+<h2>&#128066; 练耳训练</h2><p class="sub">训练听觉</p>
+<div class="card"><div class="flex"><div class="grow"><label class="text-muted">模式</label><br><select id="ear-mode"><option value="interval">音程识别</option><option value="chord">和弦识别</option><option value="compare">比较音程</option></select></div><div class="grow"><label class="text-muted">起始音</label><br><select id="ear-base"><option value="random">随机</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option><option>B</option></select></div></div></div>
+<div id="ear-game"><div class="ear-score"><div>&#9989; <strong id="ear-correct">0</strong></div><div>&#10060; <strong id="ear-wrong">0</strong></div><div>&#128200; <strong id="ear-streak">0</strong>连</div><div>&#127942; <strong id="ear-best">0</strong>佳</div></div><button class="play-btn" id="ear-play-btn"><span>&#9654;</span><small>播放</small></button><div class="ear-options" id="ear-options"></div><div id="ear-feedback"></div><div style="margin-top:6px"><button class="ghost sm" id="ear-reset-btn">重置</button><button class="ghost sm" id="ear-skip-btn">跳过</button></div></div>
+</section>
+<section id="view-practice" class="view">
+<h2>&#128221; 练习记录</h2><p class="sub">追踪进步</p>
+<div class="log-stats" id="log-stats"></div>
+<div class="card log-form"><h3>记录新练习</h3><div class="form-row"><label class="form-lbl">日期</label><input type="date" id="log-date"></div><div class="form-row"><label class="form-lbl">时长</label><input type="number" id="log-duration" min="5" step="5" value="30">分钟</div><div class="form-row"><label class="form-lbl">内容</label><div class="focus-group"><label><input type="checkbox" class="log-focus" value="scales">音阶</label><label><input type="checkbox" class="log-focus" value="chords">和弦</label><label><input type="checkbox" class="log-focus" value="ear">练耳</label><label><input type="checkbox" class="log-focus" value="theory">乐理</label><label><input type="checkbox" class="log-focus" value="improv">即兴</label></div></div><div class="form-row"><label class="form-lbl">备注</label><input type="text" id="log-notes" style="flex:1"></div><div class="form-row"><button class="primary" id="log-save">&#10003;保存</button></div></div>
+<div class="card"><h3>练习历史 <span class="text-muted" id="log-count"></span></h3><div id="log-history"></div></div>
+</section>
+</main>
+<nav id="bottom-nav">
+<button data-view="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>首页</button>
+<button data-view="fifths"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>五度圈</button>
+<button data-view="scales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="10" x2="10" y2="10"/><line x1="6" y1="14" x2="8" y2="14"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="16" y2="14"/></svg>音阶</button>
+<button data-view="chords"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M6 16l3-12 3 12"/><path d="M15 16l3-12 3 12"/></svg>和弦</button>
+<button data-view="ear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 2.5-1 4-2.5 5.5L12 20l-4.5-5.5A7 7 0 015 9a7 7 0 017-7z"/><circle cx="12" cy="9" r="2"/></svg>练耳</button>
+<button data-view="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>记录</button>
+</nav>
+<aside id="sidebar"><div class="brand"><h1>&#9835; 即兴乐理</h1><p>爵士 · 流行 · 即兴</p></div><nav>
+<button class="side-item active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>首页</button>
+<button class="side-item" data-page="fifths"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>五度圈</button>
+<button class="side-item" data-page="scales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="10" x2="10" y2="10"/><line x1="6" y1="14" x2="8" y2="14"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="16" y2="14"/></svg>调式音阶</button>
+<button class="side-item" data-page="chords"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M6 16l3-12 3 12"/><path d="M15 16l3-12 3 12"/></svg>和弦理论</button>
+<button class="side-item" data-page="ear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 2.5-1 4-2.5 5.5L12 20l-4.5-5.5A7 7 0 015 9a7 7 0 017-7z"/><circle cx="12" cy="9" r="2"/></svg>练耳训练</button>
+<button class="side-item" data-page="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>练习记录</button>
+</nav></aside>
+</div>
+<script src="app.js"></script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
